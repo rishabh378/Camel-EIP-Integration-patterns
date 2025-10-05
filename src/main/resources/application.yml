@@ -1,0 +1,51 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: Camel-EIP-Integrations
+  kafka:
+    bootstrap-servers: localhost:29092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  artemis:
+    mode: native
+    broker-url: tcp://localhost:61616
+    username: admin
+    password: admin
+  jms:
+    listener:
+      acknowledge-mode: auto
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/flight-database
+
+app:
+  artemis:
+    queue-name: flight.queue
+  kafka:
+    topic:
+      success: flight-data-topic
+      dlt: flight-dlt-topic
+    input-topic: flight-input-topic
+    output-topic: transformed-flights
+    dlq-topic: flight-dlq
+  excel:
+    output-path: /home/sakshi/rishabh
+  file:
+    source-directory: /home/sakshi/Downloads/
+    processed-directory: /home/sakshi/Downloads/processed
+  kafkaFile:
+    topic: flight-topic
+    brokers: localhost:29092
+
+mongo:
+  database: flight-database
+  collection: flight-dataset
+  operation: aggregate
+
+camel:
+  component:
+    kafka:
+      brokers: localhost:29092
