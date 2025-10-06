@@ -19,6 +19,10 @@ public class QueueInitializer {
         try (Connection connection = connectionFactory.createConnection();
              Session session = connection.createSession(false, Session.AUTO_ACKNOWLEDGE)) {
             session.createQueue("flight.queue");
+        } catch (Exception ex) {
+            // Avoid failing the entire app if broker is temporarily unavailable
+            // The route will still attempt to connect when the broker comes up
+            System.err.println("[QueueInitializer] Skipping queue creation: " + ex.getMessage());
         }
     }
 

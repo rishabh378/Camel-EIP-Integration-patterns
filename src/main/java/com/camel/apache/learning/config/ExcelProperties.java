@@ -1,8 +1,8 @@
 package com.camel.apache.learning.config;
 
 import lombok.Data;
-import org.apache.camel.Configuration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @ConfigurationProperties(prefix = "app.excel")
